@@ -60,7 +60,10 @@
         </div>
 
         <div>
-          <article data-category="video">
+          <article
+            data-category="video"
+            data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4"
+          >
             <figure>
               <img
                 src="https://placehold.co/600x400?text=Video+Editing+Reel"
@@ -78,7 +81,10 @@
             </details>
           </article>
 
-          <article data-category="video">
+          <article
+            data-category="video"
+            data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4"
+          >
             <figure>
               <img
                 src="https://placehold.co/600x400?text=Travel+Video"
@@ -188,6 +194,7 @@
         </ul>
 
         <h3>Tools I am learning</h3>
+        <!-- REPLACE WITH PSK'S REAL SOFTWARE NAMES WHEN AVAILABLE -->
         <ul>
           <li>Video editing software</li>
           <li>Photo editing software</li>
@@ -203,7 +210,8 @@
           message.
         </p>
 
-        <form>
+        <!-- Replace YOUR_FORM_ID with the ID from PSK's free Formspree form endpoint. -->
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
           <div>
             <label for="contact-name">Name</label>
             <input id="contact-name" name="name" type="text" autocomplete="name" required>
@@ -224,13 +232,16 @@
           </div>
           <button type="submit">Send</button>
         </form>
-        <p>This form is a placeholder and does not send messages yet.</p>
 
         <h3>Find me online</h3>
         <ul>
+          <!-- REPLACE WITH PSK'S EMAIL ADDRESS -->
           <li><a href="mailto:your-email@example.com">Email</a></li>
-          <li><a href="https://wa.me/your-number">WhatsApp</a></li>
+          <!-- REPLACE WITH PSK'S WHATSAPP NUMBER, INCLUDING COUNTRY CODE -->
+          <li><a href="https://wa.me/91XXXXXXXXXX">WhatsApp</a></li>
+          <!-- REPLACE WITH PSK'S INSTAGRAM PROFILE -->
           <li><a href="https://www.instagram.com/yourusername/">Instagram</a></li>
+          <!-- REPLACE WITH PSK'S YOUTUBE CHANNEL -->
           <li><a href="https://www.youtube.com/@yourchannel">YouTube</a></li>
         </ul>
       </section>
@@ -239,6 +250,20 @@
     <footer>
       <p>&copy; <time datetime="2026">2026</time> P. Sarah Kumar (PSK). All rights reserved.</p>
     </footer>
+
+    <dialog id="project-lightbox" aria-labelledby="lightbox-title">
+      <button type="button" data-lightbox-close aria-label="Close project preview">×</button>
+      <img src="" alt="">
+      <div id="lightbox-video" hidden>
+        <iframe
+          title="Project video"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <h2 id="lightbox-title"></h2>
+    </dialog>
 
     <script src="js/main.js" defer></script>
   </body>
