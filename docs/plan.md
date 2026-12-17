@@ -4,7 +4,7 @@
 
 This is a simple, static website. The HTML file provides the page content, the CSS file controls how it looks, and the JavaScript file adds small interactive features. A visitor can open the site in a web browser without signing in or installing anything.
 
-The portfolio is for P. Sarah Kumar (PSK), who is learning video editing, photo editing, poster designing, and 3D work. It will share selected work and make it easy to get in touch about freelance projects or entry-level job opportunities.
+The portfolio is for P. Sarath Kumar (PSK), who is learning video editing, photo editing, poster designing, and 3D work. It will share selected work and make it easy to get in touch about freelance projects or entry-level job opportunities.
 
 ## Who it is for
 

@@ -1,38 +1,64 @@
-const portfolio = document.querySelector('#portfolio');
+const menuButton = document.querySelector('.menu-button');
+const primaryNavigation = document.querySelector('#primary-navigation');
+const mobileNavigation = window.matchMedia('(max-width: 768px)');
 
-if (portfolio) {
-  const filterButtons = portfolio.querySelectorAll('[data-filter]');
-  const projectCards = portfolio.querySelectorAll('[data-category]');
+if (menuButton && primaryNavigation) {
+  const setMenuOpen = (isOpen) => {
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+    menuButton.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation menu' : 'Open navigation menu',
+    );
+    primaryNavigation.classList.toggle('is-open', isOpen && mobileNavigation.matches);
+    primaryNavigation.inert = mobileNavigation.matches && !isOpen;
+  };
 
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const selectedFilter = button.dataset.filter;
+  setMenuOpen(false);
 
-      filterButtons.forEach((filterButton) => {
-        filterButton.setAttribute(
-          'aria-pressed',
-          String(filterButton === button),
-        );
-      });
-
-      projectCards.forEach((card) => {
-        const matchesFilter =
-          selectedFilter === 'all' ||
-          card.dataset.category === selectedFilter;
-
-        card.classList.toggle('hidden', !matchesFilter);
-      });
-    });
+  menuButton.addEventListener('click', () => {
+    setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
   });
 
-  const lightbox = document.querySelector('#project-lightbox');
-  const lightboxImage = lightbox?.querySelector('img');
-  const lightboxVideo = lightbox?.querySelector('#lightbox-video');
-  const videoFrame = lightboxVideo?.querySelector('iframe');
-  const lightboxTitle = lightbox?.querySelector('#lightbox-title');
+  primaryNavigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
 
-  const openLightbox = (card, image) => {
-    if (!card || !image || !lightbox || !lightboxImage || !lightboxTitle) {
+  mobileNavigation.addEventListener('change', () => setMenuOpen(false));
+}
+
+const lightbox = document.querySelector('#project-lightbox');
+
+if (lightbox) {
+  const lightboxImage = lightbox.querySelector('img');
+  const lightboxVideo = lightbox.querySelector('#lightbox-video');
+  const videoFrame = lightboxVideo?.querySelector('iframe');
+  const lightboxTitle = lightbox.querySelector('#lightbox-title');
+  const closeButton = lightbox.querySelector('[data-lightbox-close]');
+
+  const clearLightboxPreview = () => {
+    videoFrame?.removeAttribute('src');
+
+    if (lightboxVideo) {
+      lightboxVideo.hidden = true;
+    }
+
+    if (lightboxImage) {
+      lightboxImage.hidden = true;
+    }
+  };
+
+  const closeLightbox = () => {
+    if (lightbox.open) {
+      lightbox.close();
+    }
+
+    clearLightboxPreview();
+  };
+
+  const openLightbox = (card) => {
+    const image = card.querySelector('.thumbnail-trigger img');
+
+    if (!image || !lightboxImage || !lightboxTitle) {
       return;
     }
 
@@ -47,9 +73,7 @@ if (portfolio) {
       videoFrame.title = `${title} video`;
       videoFrame.src = videoUrl;
     } else {
-      if (videoFrame) {
-        videoFrame.removeAttribute('src');
-      }
+      videoFrame?.removeAttribute('src');
 
       if (lightboxVideo) {
         lightboxVideo.hidden = true;
@@ -61,94 +85,90 @@ if (portfolio) {
     }
 
     lightbox.showModal();
+    closeButton?.focus();
   };
 
-  portfolio.querySelectorAll('article img').forEach((image) => {
-    const title = image.closest('article')?.querySelector('h3')?.textContent.trim();
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) {
+        return;
+      }
 
-    image.tabIndex = 0;
-    image.setAttribute('role', 'button');
-    image.setAttribute('aria-haspopup', 'dialog');
+      const openControl = event.target.closest('[data-project-open]');
 
-    if (title) {
-      image.setAttribute('aria-label', `View ${title} project`);
-    }
-  });
+      if (!openControl) {
+        return;
+      }
 
-  portfolio.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) {
-      return;
-    }
-
-    const image = event.target.closest('article img');
-    const viewControl = event.target.closest('article details summary');
-    const card = event.target.closest('article');
-
-    if (card && (image || viewControl)) {
-      if (viewControl) {
+      if (openControl instanceof HTMLAnchorElement) {
         event.preventDefault();
       }
 
-      openLightbox(card, card.querySelector('img'));
-    }
+      openLightbox(card);
+    });
   });
 
-  portfolio.addEventListener('keydown', (event) => {
-    if (!(event.target instanceof Element)) {
-      return;
-    }
+  closeButton?.addEventListener('click', closeLightbox);
 
-    const image = event.target.closest('article img');
-
-    if (image && (event.key === 'Enter' || event.key === ' ')) {
-      event.preventDefault();
-      openLightbox(image.closest('article'), image);
-    }
-  });
-
-  lightbox?.querySelector('[data-lightbox-close]')?.addEventListener('click', () => {
-    lightbox.close();
-  });
-
-  lightbox?.addEventListener('click', (event) => {
+  lightbox.addEventListener('click', (event) => {
     if (event.target === lightbox) {
-      lightbox.close();
+      closeLightbox();
     }
   });
 
-  lightbox?.addEventListener('close', () => {
-    videoFrame?.removeAttribute('src');
+  lightbox.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeLightbox();
+  });
 
-    if (lightboxVideo) {
-      lightboxVideo.hidden = true;
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && lightbox.open) {
+      event.preventDefault();
+      closeLightbox();
     }
+  });
 
-    if (lightboxImage) {
-      lightboxImage.hidden = false;
-    }
+  lightbox.addEventListener('close', clearLightboxPreview);
+}
+
+const canReveal = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+if (canReveal && 'IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll(
+    '.software-section, .project-card, .about-section, .contact-section',
+  );
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+  );
+
+  revealTargets.forEach((target) => {
+    target.classList.add('reveal-ready');
+    revealObserver.observe(target);
   });
 }
 
-const menuButton = document.querySelector(
-  'body > header > button[aria-controls="primary-navigation"]',
-);
-const primaryNavigation = document.querySelector('#primary-navigation');
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+      const y = ((event.clientY - bounds.top) / bounds.height) * 100;
 
-if (menuButton && primaryNavigation) {
-  const setMenuOpen = (isOpen) => {
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.setAttribute(
-      'aria-label',
-      isOpen ? 'Close navigation menu' : 'Open navigation menu',
-    );
-    primaryNavigation.classList.toggle('is-open', isOpen);
-  };
+      card.style.setProperty('--pointer-x', `${x}%`);
+      card.style.setProperty('--pointer-y', `${y}%`);
+    });
 
-  menuButton.addEventListener('click', () => {
-    setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
-  });
-
-  primaryNavigation.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenuOpen(false));
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--pointer-x');
+      card.style.removeProperty('--pointer-y');
+    });
   });
 }

@@ -5,218 +5,363 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Explore the creative portfolio of P. Sarah Kumar (PSK), a beginner video editor, photo editor, poster designer, and 3D artist."
+      content="Explore the post-production portfolio of P. Sarath Kumar (PSK), featuring video editing, motion graphics, and VFX compositing."
     >
-    <title>P. Sarah Kumar (PSK) | Creative Portfolio</title>
+    <title>P. Sarath Kumar (PSK) | Post-Production Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    >
     <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
-    <header>
-      <a href="#home" aria-label="PSK home">PSK</a>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="PSK home">PSK</a>
 
       <button
+        class="menu-button"
         type="button"
         aria-label="Open navigation menu"
         aria-controls="primary-navigation"
         aria-expanded="false"
       >
-        Menu
+        <span aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
       </button>
 
-      <nav id="primary-navigation" aria-label="Main navigation">
+      <nav id="primary-navigation" aria-label="Main navigation" inert>
         <ul>
-          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#premiere">Premiere Pro</a></li>
+          <li><a href="#after-effects">After Effects</a></li>
+          <li><a href="#nuke">Nuke</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><a class="button button-primary nav-cta" href="#contact">Get in Touch</a></li>
         </ul>
       </nav>
     </header>
 
     <main>
-      <section id="home" aria-labelledby="hero-heading">
-        <p>Creative portfolio</p>
-        <h1 id="hero-heading">P. Sarah Kumar (PSK)</h1>
-        <p>
-          I am learning Video Editing, Photo Editing, Poster Design, and 3D
-          Work, and I am ready to bring fresh ideas to creative projects.
+      <!-- REPLACE WITH PSK'S FINAL HERO INTRODUCTION -->
+      <section id="home" class="hero" aria-labelledby="hero-heading">
+        <p class="eyebrow">Independent post-production artist</p>
+        <h1 id="hero-heading">P. SARATH KUMAR <span>(PSK)</span></h1>
+        <p class="discipline-line">
+          VIDEO EDITING <span aria-hidden="true">•</span> MOTION GRAPHICS
+          <span aria-hidden="true">•</span> <span class="accent-text">VFX COMPOSITING</span>
         </p>
-        <p>
-          <a href="#portfolio">View My Work</a>
-          <a href="#contact">Contact Me</a>
+        <p class="hero-copy">
+          I shape stories through considered edits, expressive motion, and
+          detail-focused visual effects.
         </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#premiere">View My Work</a>
+          <a class="button button-outline" href="#contact">Contact Me</a>
+        </div>
+        <nav class="quick-jumps" aria-label="Jump to software projects">
+          <a href="#premiere"><span class="software-badge badge-pr">Pr</span> Premiere Pro</a>
+          <a href="#after-effects"><span class="software-badge badge-ae">Ae</span> After Effects</a>
+          <a href="#nuke"><span class="software-badge badge-nk">Nk</span> Nuke</a>
+        </nav>
       </section>
 
-      <section id="portfolio" aria-labelledby="portfolio-heading">
-        <header>
-          <h2 id="portfolio-heading">My Portfolio</h2>
-          <p>Explore a few examples of the creative work I am learning to make.</p>
-        </header>
+      <!-- REPLACE WITH PSK'S PREMIERE PRO PROJECTS -->
+      <section
+        id="premiere"
+        class="software-section"
+        data-software="premiere"
+        aria-labelledby="premiere-heading"
+      >
+        <div class="section-layout">
+          <header class="section-intro">
+            <span class="software-badge badge-pr" aria-hidden="true">Pr</span>
+            <p class="eyebrow">01 / Edit</p>
+            <h2 id="premiere-heading">Premiere Pro</h2>
+            <p>Video Editing &amp; Narrative Cuts</p>
+          </header>
+          <div class="project-grid">
+            <!-- REPLACE WITH PSK'S COMMERCIAL REEL PROJECT -->
+            <article class="project-card" data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="Preview Commercial Reel 2026">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=REEL"
+                  alt="Placeholder thumbnail for Commercial Reel 2026"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">▶</span>
+              </button>
+              <div class="project-content">
+                <h3>Commercial Reel 2026</h3>
+                <p>A punchy collection of brand moments and polished cuts.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>BRAND FILM</li>
+                  <li>EDIT</li>
+                </ul>
+                <a class="project-link" href="#premiere" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
 
-        <div aria-label="Filter portfolio projects">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="video" aria-pressed="false">Video</button>
-          <button type="button" data-filter="poster" aria-pressed="false">Posters</button>
-          <button type="button" data-filter="3d" aria-pressed="false">3D Work</button>
-        </div>
+            <!-- REPLACE WITH PSK'S NARRATIVE SHORT EDIT PROJECT -->
+            <article class="project-card" data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="Preview Narrative Short Edit">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=STORY"
+                  alt="Placeholder thumbnail for Narrative Short Edit"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">▶</span>
+              </button>
+              <div class="project-content">
+                <h3>Narrative Short Edit</h3>
+                <p>A character-led scene shaped around rhythm and performance.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>NARRATIVE</li>
+                  <li>COLOR</li>
+                </ul>
+                <a class="project-link" href="#premiere" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
 
-        <div>
-          <article
-            data-category="video"
-            data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4"
-          >
-            <figure>
-              <img
-                src="https://placehold.co/600x400?text=Video+Editing+Reel"
-                alt="Placeholder for a short video editing reel"
-                width="600"
-                height="400"
-              >
-              <figcaption>Video editing</figcaption>
-            </figure>
-            <h3>Short Editing Reel</h3>
-            <p>A short practice edit with carefully timed cuts and transitions.</p>
-            <details>
-              <summary>View project</summary>
-              <p>Project preview and details will be added here.</p>
-            </details>
-          </article>
-
-          <article
-            data-category="video"
-            data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4"
-          >
-            <figure>
-              <img
-                src="https://placehold.co/600x400?text=Travel+Video"
-                alt="Placeholder for a travel video edit"
-                width="600"
-                height="400"
-              >
-              <figcaption>Video editing</figcaption>
-            </figure>
-            <h3>Travel Video Practice</h3>
-            <p>A simple travel montage assembled from practice footage.</p>
-            <details>
-              <summary>View project</summary>
-              <p>Project preview and details will be added here.</p>
-            </details>
-          </article>
-
-          <article data-category="poster">
-            <figure>
-              <img
-                src="https://placehold.co/600x400?text=Event+Poster"
-                alt="Placeholder for a community event poster"
-                width="600"
-                height="400"
-              >
-              <figcaption>Poster design</figcaption>
-            </figure>
-            <h3>Community Event Poster</h3>
-            <p>A practice poster layout designed to make event details clear.</p>
-            <details>
-              <summary>View project</summary>
-              <p>Project preview and details will be added here.</p>
-            </details>
-          </article>
-
-          <article data-category="poster">
-            <figure>
-              <img
-                src="https://placehold.co/600x400?text=Music+Poster"
-                alt="Placeholder for a music poster design"
-                width="600"
-                height="400"
-              >
-              <figcaption>Poster design</figcaption>
-            </figure>
-            <h3>Music Poster Concept</h3>
-            <p>A bold poster concept exploring type, color, and composition.</p>
-            <details>
-              <summary>View project</summary>
-              <p>Project preview and details will be added here.</p>
-            </details>
-          </article>
-
-          <article data-category="3d">
-            <figure>
-              <img
-                src="https://placehold.co/600x400?text=3D+Object"
-                alt="Placeholder for a 3D modeled object"
-                width="600"
-                height="400"
-              >
-              <figcaption>3D work</figcaption>
-            </figure>
-            <h3>First 3D Object</h3>
-            <p>A beginner 3D modeling exercise focused on shape and form.</p>
-            <details>
-              <summary>View project</summary>
-              <p>Project preview and details will be added here.</p>
-            </details>
-          </article>
-
-          <article data-category="3d">
-            <figure>
-              <img
-                src="https://placehold.co/600x400?text=3D+Room+Scene"
-                alt="Placeholder for a simple 3D room scene"
-                width="600"
-                height="400"
-              >
-              <figcaption>3D work</figcaption>
-            </figure>
-            <h3>Simple Room Scene</h3>
-            <p>A small 3D scene created to practice modeling and composition.</p>
-            <details>
-              <summary>View project</summary>
-              <p>Project preview and details will be added here.</p>
-            </details>
-          </article>
+            <!-- REPLACE WITH PSK'S MUSIC VIDEO CUT PROJECT -->
+            <article class="project-card" data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="Preview Music Video Cut">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=MUSIC"
+                  alt="Placeholder thumbnail for Music Video Cut"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">▶</span>
+              </button>
+              <div class="project-content">
+                <h3>Music Video Cut</h3>
+                <p>Visual beats and transitions synced to an energetic track.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>MUSIC</li>
+                  <li>PACE</li>
+                </ul>
+                <a class="project-link" href="#premiere" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section id="about" aria-labelledby="about-heading">
-        <h2 id="about-heading">About &amp; Skills</h2>
-        <p>
-          Hello, I am PSK, a beginner creative who enjoys learning by making
-          projects. I am building my skills and looking for freelance
-          opportunities or an entry-level role where I can keep learning and
-          contribute to a team.
-        </p>
+      <!-- REPLACE WITH PSK'S AFTER EFFECTS PROJECTS -->
+      <section
+        id="after-effects"
+        class="software-section"
+        data-software="after-effects"
+        aria-labelledby="after-effects-heading"
+      >
+        <div class="section-layout">
+          <header class="section-intro">
+            <span class="software-badge badge-ae" aria-hidden="true">Ae</span>
+            <p class="eyebrow">02 / Animate</p>
+            <h2 id="after-effects-heading">After Effects</h2>
+            <p>Motion Graphics &amp; Title Sequences</p>
+          </header>
+          <div class="project-grid">
+            <!-- REPLACE WITH PSK'S KINETIC TYPOGRAPHY REEL PROJECT -->
+            <article class="project-card" data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="Preview Kinetic Typography Reel">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=TYPE"
+                  alt="Placeholder thumbnail for Kinetic Typography Reel"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">▶</span>
+              </button>
+              <div class="project-content">
+                <h3>Kinetic Typography Reel</h3>
+                <p>Type-led motion studies with a sharp, rhythmic finish.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>TYPE</li>
+                  <li>MOTION</li>
+                </ul>
+                <a class="project-link" href="#after-effects" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
 
-        <h3>Core skills</h3>
-        <ul>
-          <li>Video Editing</li>
-          <li>Photo Editing</li>
-          <li>Poster Design</li>
-          <li>3D Work</li>
-        </ul>
+            <!-- REPLACE WITH PSK'S TITLE SEQUENCE CONCEPT PROJECT -->
+            <article class="project-card" data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="Preview Title Sequence Concept">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=TITLES"
+                  alt="Placeholder thumbnail for Title Sequence Concept"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">▶</span>
+              </button>
+              <div class="project-content">
+                <h3>Title Sequence Concept</h3>
+                <p>An atmospheric opening built from layered shapes and light.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>TITLES</li>
+                  <li>DESIGN</li>
+                </ul>
+                <a class="project-link" href="#after-effects" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
 
-        <h3>Tools I am learning</h3>
-        <!-- REPLACE WITH PSK'S REAL SOFTWARE NAMES WHEN AVAILABLE -->
-        <ul>
-          <li>Video editing software</li>
-          <li>Photo editing software</li>
-          <li>Graphic design software</li>
-          <li>3D modeling software</li>
-        </ul>
+            <!-- REPLACE WITH PSK'S BRAND PROMO ANIMATION PROJECT -->
+            <article class="project-card" data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="Preview Brand Promo Animation">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=BRAND"
+                  alt="Placeholder thumbnail for Brand Promo Animation"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">▶</span>
+              </button>
+              <div class="project-content">
+                <h3>Brand Promo Animation</h3>
+                <p>A compact identity reveal made for a digital-first brand.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>BRANDING</li>
+                  <li>2D MOTION</li>
+                </ul>
+                <a class="project-link" href="#after-effects" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Let’s Work Together</h2>
-        <p>
-          Have a project or an entry-level opportunity in mind? Send me a
-          message.
-        </p>
+      <!-- REPLACE WITH PSK'S NUKE COMPOSITING PROJECTS -->
+      <section
+        id="nuke"
+        class="software-section"
+        data-software="nuke"
+        aria-labelledby="nuke-heading"
+      >
+        <div class="section-layout">
+          <header class="section-intro">
+            <span class="software-badge badge-nk" aria-hidden="true">Nk</span>
+            <p class="eyebrow">03 / Composite</p>
+            <h2 id="nuke-heading">Nuke</h2>
+            <p>Node-Based VFX Compositing</p>
+          </header>
+          <div class="project-grid">
+            <!-- REPLACE WITH PSK'S CLEAN PLATE COMPOSITING PROJECT -->
+            <article class="project-card" data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="Preview Clean Plate Composite">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=PLATE"
+                  alt="Placeholder thumbnail for Clean Plate Composite"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">▶</span>
+              </button>
+              <div class="project-content">
+                <h3>Clean Plate Composite</h3>
+                <p>A seamless object removal exercise with matched grain.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>PAINT</li>
+                  <li>ROTO</li>
+                </ul>
+                <a class="project-link" href="#nuke" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
 
-        <!-- Replace YOUR_FORM_ID with the ID from PSK's free Formspree form endpoint. -->
+            <!-- REPLACE WITH PSK'S ATMOSPHERIC KEYING PROJECT -->
+            <article class="project-card" data-video-url="https://www.youtube.com/embed/YE7VzlLtp-4">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="Preview Atmospheric Keying Study">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=KEYING"
+                  alt="Placeholder thumbnail for Atmospheric Keying Study"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">▶</span>
+              </button>
+              <div class="project-content">
+                <h3>Atmospheric Keying Study</h3>
+                <p>Foreground and background brought together with soft depth.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>KEYING</li>
+                  <li>INTEGRATION</li>
+                </ul>
+                <a class="project-link" href="#nuke" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <!-- REPLACE WITH PSK'S NODE BREAKDOWN IMAGE PROJECT -->
+            <article class="project-card">
+              <button class="thumbnail-trigger" type="button" data-project-open aria-label="View Nuke Node Breakdown">
+                <img
+                  src="https://placehold.co/600x338/1D171C/A99CA0?text=NODES"
+                  alt="Placeholder image for a Nuke compositing node breakdown"
+                  width="600"
+                  height="338"
+                >
+                <span class="thumbnail-icon" aria-hidden="true">↗</span>
+              </button>
+              <div class="project-content">
+                <h3>Nuke Node Breakdown</h3>
+                <p>A still-frame breakdown of a layered comp workflow.</p>
+                <ul class="project-tags" aria-label="Project tags">
+                  <li>NODES</li>
+                  <li>BREAKDOWN</li>
+                </ul>
+                <a class="project-link" href="#nuke" data-project-open>View Project <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPLACE WITH PSK'S ABOUT, TOOLS, AND TRAINING DETAILS -->
+      <section id="about" class="about-section" aria-labelledby="about-heading">
+        <div class="about-copy">
+          <p class="eyebrow">A little about me</p>
+          <h2 id="about-heading">Crafting the feeling between the frames.</h2>
+          <p>
+            I’m PSK, an emerging post-production artist drawn to the craft behind
+            a finished frame. I’m building a thoughtful practice across editing,
+            motion design, and compositing.
+          </p>
+        </div>
+        <div class="about-details">
+          <div class="tools-panel">
+            <h3>Core tools</h3>
+            <ul class="tool-list">
+              <li><span class="software-badge badge-pr">Pr</span> Premiere Pro</li>
+              <li><span class="software-badge badge-ae">Ae</span> After Effects</li>
+              <li><span class="software-badge badge-nk">Nk</span> Nuke</li>
+            </ul>
+          </div>
+          <div class="training-panel">
+            <h3>Training &amp; Certifications</h3>
+            <!-- REPLACE WITH PSK'S TRAINING PROVIDER, COURSE NAME, AND DATES -->
+            <p>Currently pursuing offline VFX &amp; post-production training.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPLACE WITH PSK'S CONTACT DETAILS AND SOCIAL PROFILES -->
+      <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+        <div class="contact-intro">
+          <p class="eyebrow">Have a story in mind?</p>
+          <h2 id="contact-heading">Let’s make something that stays with you.</h2>
+          <p>For creative projects, collaborations, or opportunities, send a note.</p>
+        </div>
+
+        <!-- Replace YOUR_FORM_ID with the ID from PSK's Formspree endpoint. -->
         <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <div>
+          <div class="form-field">
             <label for="contact-name">Name</label>
             <input id="contact-name" name="name" type="text" autocomplete="name" required>
           </div>
-          <div>
+          <div class="form-field">
             <label for="contact-email">Email</label>
             <input
               id="contact-email"
@@ -226,40 +371,41 @@
               required
             >
           </div>
-          <div>
+          <div class="form-field">
             <label for="contact-message">Message</label>
             <textarea id="contact-message" name="message" rows="5" required></textarea>
           </div>
-          <button type="submit">Send</button>
+          <button class="button button-primary" type="submit">Send Message <span aria-hidden="true">→</span></button>
         </form>
 
-        <h3>Find me online</h3>
-        <ul>
-          <!-- REPLACE WITH PSK'S EMAIL ADDRESS -->
-          <li><a href="mailto:your-email@example.com">Email</a></li>
-          <!-- REPLACE WITH PSK'S WHATSAPP NUMBER, INCLUDING COUNTRY CODE -->
-          <li><a href="https://wa.me/91XXXXXXXXXX">WhatsApp</a></li>
-          <!-- REPLACE WITH PSK'S INSTAGRAM PROFILE -->
-          <li><a href="https://www.instagram.com/yourusername/">Instagram</a></li>
-          <!-- REPLACE WITH PSK'S YOUTUBE CHANNEL -->
-          <li><a href="https://www.youtube.com/@yourchannel">YouTube</a></li>
-        </ul>
+        <nav class="social-links" aria-label="Find PSK online">
+          <h3>Elsewhere</h3>
+          <ul>
+            <!-- REPLACE WITH PSK'S EMAIL ADDRESS -->
+            <li><a href="mailto:your-email@example.com">Email <span aria-hidden="true">↗</span></a></li>
+            <!-- REPLACE WITH PSK'S WHATSAPP NUMBER, INCLUDING COUNTRY CODE -->
+            <li><a href="https://wa.me/91XXXXXXXXXX">WhatsApp <span aria-hidden="true">↗</span></a></li>
+            <!-- REPLACE WITH PSK'S INSTAGRAM PROFILE -->
+            <li><a href="https://www.instagram.com/yourusername/">Instagram <span aria-hidden="true">↗</span></a></li>
+            <!-- REPLACE WITH PSK'S YOUTUBE CHANNEL -->
+            <li><a href="https://www.youtube.com/@yourchannel">YouTube <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </nav>
       </section>
     </main>
 
-    <footer>
-      <p>&copy; <time datetime="2026">2026</time> P. Sarah Kumar (PSK). All rights reserved.</p>
+    <footer class="site-footer">
+      <p>&copy; <time datetime="2026">2026</time> P. Sarath Kumar (PSK). All rights reserved.</p>
     </footer>
 
     <dialog id="project-lightbox" aria-labelledby="lightbox-title">
       <button type="button" data-lightbox-close aria-label="Close project preview">×</button>
-      <img src="" alt="">
+      <img src="" alt="" hidden>
       <div id="lightbox-video" hidden>
         <iframe
           title="Project video"
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
         ></iframe>
       </div>
       <h2 id="lightbox-title"></h2>

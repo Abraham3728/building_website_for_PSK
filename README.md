@@ -1,6 +1,6 @@
-# P. Sarah Kumar (PSK) — Creative Portfolio
+# P. Sarath Kumar (PSK) — Creative Portfolio
 
-A beginner-friendly portfolio website for P. Sarah Kumar (PSK), who is learning video editing, photo editing, poster design, and 3D work. The site will showcase selected projects and help PSK connect with freelance clients and find an entry-level creative job.
+A beginner-friendly portfolio website for P. Sarath Kumar (PSK), who is learning video editing, photo editing, poster design, and 3D work. The site will showcase selected projects and help PSK connect with freelance clients and find an entry-level creative job.
 
 ## Technology
 
